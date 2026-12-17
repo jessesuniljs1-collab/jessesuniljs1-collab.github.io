@@ -48,5 +48,6 @@ jobs:
           fi
           git commit -m "Publish ${GITHUB_SHA::7}"
           git push origin HEAD:gh-pages
-          # GitHub Pages does not react to commits pushed with the workflow token, so ask for a build.
+          # The GitHub documentation says that commits pushed with the workflow token do not start a Pages
+          # build. In practice they may. Asking for one makes sure; a duplicate build is cancelled.
           gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"

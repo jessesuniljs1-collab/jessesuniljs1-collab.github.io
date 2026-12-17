@@ -100,7 +100,7 @@ footer p + p { margin-top: .25rem; }
 .paper-body .text ul:not([class]) li + li { margin-top: .5rem; }
 .paper-body li::marker { color: var(--ink-2); }
 .paper-body p, .paper-body li, .paper-body dd { overflow-wrap: break-word; }
-.paper-body .note { font: .9375rem/1.55 var(--sans); color: var(--ink-2); }
+.note { margin-top: .7rem; font: .9375rem/1.55 var(--sans); color: var(--ink-2); }
 blockquote { padding-left: 1.1rem; border-left: 3px solid var(--line); }
 pre { padding: 1rem 1.1rem; background: var(--wash); overflow-x: auto; font: .8125rem/1.55 var(--mono); }
 pre code { font: inherit; }
@@ -119,7 +119,7 @@ summary { cursor: pointer; font: 600 .9375rem/1.5 var(--sans); color: var(--blue
 .findings .st { width: 12.5rem; padding-right: 1.75rem; padding-top: .92rem; font: .9375rem/1.5 var(--sans); }
 .s { display: block; padding-left: 1.11em; text-indent: -1.11em; }
 .s + .s { margin-top: .2rem; }
-.findings .where { display: block; margin-top: .2rem; font: .9rem/1.5 var(--sans); }
+.findings .where { display: block; margin-top: .2rem; font: .9rem/1.5 var(--sans); color: var(--ink-2); }
 .status-key { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: .8rem 2rem; }
 .status-key dt { font: .9375rem/1.85 var(--sans); }
 
@@ -128,6 +128,7 @@ summary { cursor: pointer; font: 600 .9375rem/1.5 var(--sans); color: var(--blue
 .data th, .data td { padding: .5rem 1rem .5rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .data th { font-weight: 600; }
 .data.wide { min-width: 36rem; }
+.data.wide td:nth-child(2) { white-space: nowrap; }
 
 /* Figures */
 figcaption { margin-top: .7rem; font: .9375rem/1.55 var(--sans); color: var(--ink-2); }

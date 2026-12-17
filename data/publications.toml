@@ -22,7 +22,7 @@ figure = "threshold-factors.html"
 
 summary_html = [
   "Some numerical methods for differential equations lose properties such as positivity when the time step is too large. On linear problems the limit depends on the <em>threshold factor</em> of the rational function with which the method approximates the exponential. For functions of degree <i>s</i> and order two, the best possible value was once conjectured to be 2<i>s</i>.",
-  "This paper proves that it grows quadratically instead: like <span class=\"m\"><i>s</i><sup>2</sup>/π<sup>2</sup></span> if all poles are real, and like <span class=\"m\"><i>s</i><sup>2</sup></span> if complex poles are allowed. It also finds sharp constants for higher orders and a sharp variance limit for matrix-exponential distributions. Parts of the results are verified in Lean 4, and others rest on exact computation.",
+  "This paper proves that it grows quadratically instead: like <span class=\"m\"><i>s</i><sup>2</sup>/π<sup>2</sup></span> if all poles are real, and like <span class=\"m\"><i>s</i><sup>2</sup></span> if complex poles are allowed. It also finds sharp constants for higher orders and a sharp variance limit for matrix-exponential distributions. Some results are also verified by the proof assistant Lean 4, and some rest on exact computation.",
 ]
 
 # Must be identical to the BibTeX entry on the paper's page.
@@ -75,8 +75,8 @@ hexagon = "2612.01275v1"
 figure = "noshow-five-alternatives.html"
 
 summary_html = [
-  "Under some voting rules a voter can get a better outcome by staying at home. This is the <em>no-show paradox</em>. Moulin proved that it affects every rule that elects the Condorcet winner whenever there is one, as soon as there are at least four alternatives and enough voters. With four alternatives, as Brandt, Geist and Peters showed, the paradox becomes unavoidable at exactly twelve potential voters.",
-  "This paper proves that with five alternatives nine are enough, by a proof that can be checked by hand and is also verified in Lean 4. An exhaustive computation shows that six are not. The exact number is therefore 7, 8 or 9.",
+  "Under some voting rules a voter can get a better outcome by staying at home. This is the <em>no-show paradox</em>. A <em>Condorcet winner</em> is an alternative that beats every other one in pairwise majority votes. Moulin proved that every rule that elects the Condorcet winner whenever there is one suffers from the paradox, once there are at least four alternatives and enough voters. Brandt, Geist and Peters showed that with four alternatives exactly twelve potential voters are needed.",
+  "This paper proves that with five alternatives nine are enough, by a proof that can be checked by hand and is also verified by the proof assistant Lean 4. An exhaustive computation shows that six are not. The exact number is therefore 7, 8 or 9.",
 ]
 
 cite_doi = "10.5281/zenodo.24874487"
