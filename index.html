@@ -197,7 +197,7 @@
 <h3 id="t-threshold-factors"><a href="https://jessesuniljs1-collab.github.io/threshold-factors/">Threshold factors of rational approximations to the exponential grow quadratically</a></h3>
 <p class="byline">Jesse Sunil</p>
 <p>Some numerical methods for differential equations lose properties such as positivity when the time step is too large. On linear problems the limit depends on the <em>threshold factor</em> of the rational function with which the method approximates the exponential. For functions of degree <i>s</i> and order two, the best possible value was once conjectured to be 2<i>s</i>.</p>
-<p>This paper proves that it grows quadratically instead: like <span class="m"><i>s</i><sup>2</sup>/π<sup>2</sup></span> if all poles are real, and like <span class="m"><i>s</i><sup>2</sup></span> if complex poles are allowed. It also finds sharp constants for higher orders and a sharp variance limit for matrix-exponential distributions. Parts of the results are verified in Lean 4, and others rest on exact computation.</p>
+<p>This paper proves that it grows quadratically instead: like <span class="m"><i>s</i><sup>2</sup>/π<sup>2</sup></span> if all poles are real, and like <span class="m"><i>s</i><sup>2</sup></span> if complex poles are allowed. It also finds sharp constants for higher orders and a sharp variance limit for matrix-exponential distributions. Some results are also verified by the proof assistant Lean 4, and some rest on exact computation.</p>
 <ul class="actions">
 <li><a class="pdf" href="https://jessesuniljs1-collab.github.io/threshold-factors/threshold-factors.pdf">Read the PDF</a></li>
 <li><a href="https://jessesuniljs1-collab.github.io/threshold-factors/">Paper page</a></li>
@@ -206,7 +206,7 @@
 <li><a href="https://doi.org/10.5281/zenodo.25163838">Zenodo (code)</a></li>
 <li><a href="https://hexagonmath.org/2612.01797v1">Hexagon</a></li>
 </ul>
-<!-- The same figure as on the paper's page. -->
+<!-- The same figure as on the paper's page, with a shorter caption. -->
 <figure>
 <div class="scroll" tabindex="0">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="gt gd" class="chart" font-size="13">
@@ -305,8 +305,7 @@
 <text x="541" y="277.1" class="key">2s earlier conjecture</text><text x="541" y="293.1">140 at s = 70</text>
 </svg>
 </div>
-<figcaption>Optimal threshold factor <span class="m">B<sub>s</sub></span> at order two for degrees 1 to 70, with the leading term <span class="m">s<sup>2</sup>/π<sup>2</sup></span> and the value <span class="m">2s</span>
-conjectured earlier. The optima for <span class="m">6 ≤ s ≤ 70</span> are computer-assisted (<a href="https://jessesuniljs1-collab.github.io/threshold-factors/threshold-factors.pdf#page=27">App. C</a>); <span class="m">B<sub>s</sub> = 2s</span> for <span class="m">s ≤ 5</span>.</figcaption>
+<figcaption>Order two, real poles: the best threshold factor <i>B<sub>s</sub></i> for each degree <i>s</i> up to 70 (blue), its leading term <span class="m"><i>s</i><sup>2</sup>/π<sup>2</sup></span> proven in the paper (dashed), and the earlier conjecture 2<i>s</i> (orange). From degree 6 on, the values are computer-assisted.</figcaption>
 </figure>
 </div>
 </article>
@@ -322,8 +321,8 @@ conjectured earlier. The optima for <span class="m">6 ≤ s ≤ 70</span> are co
 <div class="text">
 <h3 id="t-noshow-five-alternatives"><a href="https://jessesuniljs1-collab.github.io/noshow-five-alternatives/">The no-show paradox with five alternatives: nine voters suffice, six do not</a></h3>
 <p class="byline">Jesse Sunil</p>
-<p>Under some voting rules a voter can get a better outcome by staying at home. This is the <em>no-show paradox</em>. Moulin proved that it affects every rule that elects the Condorcet winner whenever there is one, as soon as there are at least four alternatives and enough voters. With four alternatives, as Brandt, Geist and Peters showed, the paradox becomes unavoidable at exactly twelve potential voters.</p>
-<p>This paper proves that with five alternatives nine are enough, by a proof that can be checked by hand and is also verified in Lean 4. An exhaustive computation shows that six are not. The exact number is therefore 7, 8 or 9.</p>
+<p>Under some voting rules a voter can get a better outcome by staying at home. This is the <em>no-show paradox</em>. A <em>Condorcet winner</em> is an alternative that beats every other one in pairwise majority votes. Moulin proved that every rule that elects the Condorcet winner whenever there is one suffers from the paradox, once there are at least four alternatives and enough voters. Brandt, Geist and Peters showed that with four alternatives exactly twelve potential voters are needed.</p>
+<p>This paper proves that with five alternatives nine are enough, by a proof that can be checked by hand and is also verified by the proof assistant Lean 4. An exhaustive computation shows that six are not. The exact number is therefore 7, 8 or 9.</p>
 <ul class="actions">
 <li><a class="pdf" href="https://jessesuniljs1-collab.github.io/noshow-five-alternatives/noshow_five_alternatives.pdf">Read the PDF</a></li>
 <li><a href="https://jessesuniljs1-collab.github.io/noshow-five-alternatives/">Paper page</a></li>
@@ -331,10 +330,10 @@ conjectured earlier. The optima for <span class="m">6 ≤ s ≤ 70</span> are co
 <li><a href="https://doi.org/10.5281/zenodo.25088400">Zenodo</a></li>
 <li><a href="https://hexagonmath.org/2612.01275v1">Hexagon</a></li>
 </ul>
-<!-- The same figure as on the paper's page. -->
+<!-- The same figure as on the paper's page, with a caption that does not need the paper's terms. -->
 <figure>
 <table class="strip">
-<caption>Does a Condorcet extension that satisfies participation exist? By number of potential voters:</caption>
+<caption>Is there a rule that elects every Condorcet winner and avoids the paradox? By number of potential voters:</caption>
 <thead>
 <tr><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th><th scope="col">13</th><th scope="col">14+</th></tr>
 </thead>
@@ -347,7 +346,7 @@ conjectured earlier. The optima for <span class="m">6 ≤ s ≤ 70</span> are co
 <tr><td class="yes" colspan="6">rule exists</td><td class="open" colspan="2">open</td><td class="no" colspan="6">impossible</td></tr>
 </tbody>
 </table>
-<figcaption>“Rule exists” means that some Condorcet extension satisfies participation on a pool of that size. “Impossible” means that none does.</figcaption>
+<p class="note">“Rule exists” means that some such rule avoids the paradox with that many potential voters. “Impossible” means that none does.</p>
 </figure>
 </div>
 </article>
