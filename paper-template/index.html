@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Page of one paper. Replace everything in {{double braces}} and delete what does not apply.
+     NAME is the repository name: the page is served at https://jessesuniljs1-collab.github.io/NAME/ -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{One or two sentences: result and status.}}">
+<link rel="canonical" href="https://jessesuniljs1-collab.github.io/{{NAME}}/">
+<meta name="author" content="Jesse Sunil">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="cite-as" href="https://doi.org/{{DOI}}">
+<link rel="author" href="https://orcid.org/0009-0004-9419-5159">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="alternate" type="application/pdf" href="https://jessesuniljs1-collab.github.io/{{NAME}}/{{FILE}}.pdf" title="Full paper (PDF)">
+
+<!-- Google Scholar. One citation_author tag per author. The PDF must be in the same folder as this page. -->
+<meta name="citation_title" content="{{TITLE}}">
+<meta name="citation_author" content="Jesse Sunil">
+<meta name="citation_publication_date" content="{{YYYY/MM/DD}}">
+<meta name="citation_doi" content="{{DOI}}">
+<meta name="citation_abstract_html_url" content="https://jessesuniljs1-collab.github.io/{{NAME}}/">
+<meta name="citation_pdf_url" content="https://jessesuniljs1-collab.github.io/{{NAME}}/{{FILE}}.pdf">
+<meta name="citation_language" content="en">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{Same as the description.}}">
+<meta property="og:url" content="https://jessesuniljs1-collab.github.io/{{NAME}}/">
+<meta property="article:published_time" content="{{YYYY-MM-DD}}">
+<meta name="twitter:card" content="summary">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "@id": "https://jessesuniljs1-collab.github.io/{{NAME}}/#article",
+ "headline": "{{TITLE}}",
+ "name": "{{TITLE}}",
+ "author": [{
+  "@type": "Person",
+  "@id": "https://orcid.org/0009-0004-9419-5159",
+  "name": "Jesse Sunil",
+  "url": "https://jessesuniljs1-collab.github.io/",
+  "sameAs": "https://orcid.org/0009-0004-9419-5159"
+ }],
+ "abstract": "{{ABSTRACT}}",
+ "datePublished": "{{YYYY-MM-DD}}",
+ "version": "{{VERSION}}",
+ "creativeWorkStatus": "Preprint (not peer reviewed)",
+ "inLanguage": "en",
+ "isAccessibleForFree": true,
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "url": "https://jessesuniljs1-collab.github.io/{{NAME}}/",
+ "mainEntityOfPage": "https://jessesuniljs1-collab.github.io/{{NAME}}/",
+ "sameAs": ["https://doi.org/{{DOI}}"],
+ "encoding": {
+  "@type": "MediaObject",
+  "encodingFormat": "application/pdf",
+  "contentUrl": "https://jessesuniljs1-collab.github.io/{{NAME}}/{{FILE}}.pdf"
+ }
+}
+</script>
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<header class="bar row">
+<a class="home" href="/">Jesse Sunil</a>
+<nav class="site" aria-label="Site">
+<ul>
+<li><a href="/#papers">Papers</a></li>
+<li><a href="/#interests">Interests</a></li>
+<li><a href="/#profiles">Profiles</a></li>
+</ul>
+<button class="theme" id="theme" type="button" hidden>Dark mode</button>
+</nav>
+</header>
+
+<main id="main">
+<article>
+<header class="paper-title row">
+<div class="facts">
+<strong>Preprint, not peer reviewed</strong>
+<span>Version {{VERSION}}</span>
+<span><time datetime="{{YYYY-MM-DD}}">{{D Month YYYY}}</time></span>
+<span>{{N}} pages</span>
+<span>doi:<a href="https://doi.org/{{DOI}}">{{DOI}}</a></span>
+</div>
+<div class="text">
+<h1>{{TITLE}}</h1>
+<p class="byline"><a rel="author" href="https://jessesuniljs1-collab.github.io/">Jesse Sunil</a>, independent researcher, ORCID <a class="nw" href="https://orcid.org/0009-0004-9419-5159">0009-0004-9419-5159</a></p>
+<ul class="actions">
+<li><a class="pdf" href="{{FILE}}.pdf">Read the PDF</a></li>
+<li><a href="https://github.com/jessesuniljs1-collab/{{NAME}}">GitHub</a></li>
+<li><a href="https://doi.org/{{DOI}}">Zenodo</a></li>
+<li><a href="#cite">Cite</a></li>
+</ul>
+</div>
+</header>
+
+<div class="paper-body row">
+<nav class="toc" aria-label="On this page">
+<ul>
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#main-results">Results</a></li>
+<li><a href="#verification">Verification</a></li>
+<li><a href="#use-of-ai">Use of AI</a></li>
+<li><a href="#cite">Cite</a></li>
+</ul>
+</nav>
+<div class="text">
+<section id="abstract">
+<h2>Abstract</h2>
+<p>{{The abstract of the paper, word for word.}}</p>
+</section>
+
+<section id="main-results">
+<h2>Results</h2>
+<table class="findings">
+<thead><tr><th scope="col">Status</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td class="st"><span class="s"><span class="mark proven" aria-hidden="true"></span>Proven</span><span class="s"><span class="mark lean" aria-hidden="true"></span>Verified in Lean 4</span></td><td>{{Result}} <span class="where">Theorem 1</span></td></tr>
+<tr><td class="st"><span class="s"><span class="mark computer" aria-hidden="true"></span>Computer-assisted</span></td><td>{{Result}} <span class="where">Theorem 2</span></td></tr>
+<tr><td class="st"><span class="s"><span class="mark open" aria-hidden="true"></span>Open</span></td><td>{{Question}}</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="verification">
+<h2>Verification</h2>
+<dl class="status-key">
+<dt><span class="s"><span class="mark lean" aria-hidden="true"></span>Verified in Lean 4</span></dt>
+<dd>{{What exactly the formal statement covers, what it leaves out, and its axioms.}}</dd>
+<dt><span class="s"><span class="mark computer" aria-hidden="true"></span>Computer-assisted</span></dt>
+<dd>{{What was computed, with which arithmetic, and who checked it.}}</dd>
+</dl>
+<h3>Check it yourself</h3>
+<pre tabindex="0"><code>{{Commands}}</code></pre>
+</section>
+
+<section id="use-of-ai">
+<h2>Use of AI</h2>
+<p>{{Which systems, what each did, and what the author has and has not checked. Use the wording of the published disclosure.}}</p>
+</section>
+
+<section id="cite">
+<h2>Cite</h2>
+<p>{{Citation}}</p>
+<pre tabindex="0"><code>{{BibTeX, identical to the entry in data/publications.toml}}</code></pre>
+</section>
+</div>
+</div>
+</article>
+</main>
+
+<footer>
+<p>Paper and data: <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT.</p>
+</footer>
+</div>
+</body>
+</html>

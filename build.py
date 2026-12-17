@@ -15,15 +15,6 @@ from string import Template
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 
-STATUS = {
-    "proven": "Proven",
-    "lean": "Verified in Lean 4",
-    "computer": "Computer-assisted",
-    "open": "Open",
-}
-NUMBERS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"]
-
-
 def load():
     """Return (site, publications), with publications newest first."""
     site = tomllib.loads((ROOT / "data/site.toml").read_text("utf-8"))
@@ -47,77 +38,44 @@ def hexagon_url(pub):
     return f"https://hexagonmath.org/{pub['hexagon']}"
 
 
-def finding(f):
-    marks = "".join(
-        f'<span><span class="mark {s}" aria-hidden="true"></span>{STATUS[s]}</span>' for s in f["status"]
-    )
-    return (
-        f'<tr><td class="st">{marks}</td>'
-        f'<td>{f["text_html"]} <span class="where">{escape(f["where"])}</span></td></tr>'
-    )
-
-
-def publication(p):
-    """One entry of the publication list."""
+def entry(p):
+    """One paper on the homepage."""
     pid = p["id"]
-    paper_doi = next(d["doi"] for d in p["dois"] if d["kind"] == "paper")
     figure = (ROOT / "src/figures" / p["figure"]).read_text("utf-8").strip() if p.get("figure") else ""
-    actions = [
-        f'<li><a class="pdf" href="{escape(p["pdf"])}">Read the PDF</a></li>',
-        f'<li>{link(p["article"] + "#abstract", "Abstract")}</li>',
-        f'<li>{link(p["article"], "Article page")}</li>',
-        f'<li>{link(p["repository"], "GitHub")}</li>',
-        f'<li>{link(doi_url(paper_doi), "Zenodo")}</li>',
-        f'<li>{link(hexagon_url(p), "Hexagon")}</li>',
+    facts = [
+        f'<strong>{escape(p["status"])}</strong>',
+        f'<span>Version {escape(p["version"])}</span>',
+        f'<span><time datetime="{p["date"].isoformat()}">{long_date(p["date"])}</time></span>',
+        f'<span>{p["pages"]} pages</span>',
+        f'<span class="field">{escape(p["field"])}</span>',
     ]
-    records = [f'<dt>{escape(d["label"])}</dt><dd>{link(doi_url(d["doi"]), doi_url(d["doi"]))}</dd>' for d in p["dois"]]
-    records.append(f'<dt>Hexagon</dt><dd>{link(hexagon_url(p), "hexagon:" + p["hexagon"])}</dd>')
-    materials = [f'<li>{link(m["url"], m["label"])}: {escape(m["text"])}</li>' for m in p["materials"]]
-    parts = [
-        f'<article class="row pub" id="{pid}" aria-labelledby="t-{pid}">',
-        '<div class="margin">',
-        f'<p class="status">{escape(p["status"])}</p>',
-        f'<p><time datetime="{p["date"].isoformat()}">{long_date(p["date"])}</time></p>',
-        f'<p>Version {escape(p["version"])}</p>',
-        f'<p>{p["pages"]} pages</p>',
-        f'<p class="field">{escape(p["field"])}</p>',
-        "</div>",
-        "<div>",
-        f'<h3 id="t-{pid}">{link(p["article"], p["title"])}</h3>',
-        f'<p class="author">{escape(", ".join(p["authors"]))}</p>',
-        '<ul class="actions">',
-        *actions,
-        "</ul>",
-        '<div class="summary">',
-        *(f"<p>{s}</p>" for s in p["summary_html"]),
-        "</div>",
-        figure,
-        "<h4>Main findings</h4>",
-        '<table class="findings">',
-        '<thead><tr><th scope="col"><span class="sr">Status</span></th>'
-        '<th scope="col"><span class="sr">Finding</span></th></tr></thead>',
-        "<tbody>",
-        *(finding(f) for f in p["findings"]),
-        "</tbody>",
-        "</table>",
-        "<h4>Check the results</h4>",
-        '<ul class="plain">',
-        *materials,
-        "</ul>",
-        "<h4>Permanent records</h4>",
-        '<dl class="records">',
-        *records,
-        "</dl>",
-        f'<p class="note">{p["records_note_html"]}</p>' if p.get("records_note_html") else "",
-        "<details>",
-        "<summary>Cite this paper</summary>",
-        f'<p>{p["citation_html"]}{link(doi_url(p["cite_doi"]), doi_url(p["cite_doi"]))}</p>',
-        f'<pre tabindex="0"><code>{escape(p["bibtex"].strip())}</code></pre>',
-        "</details>",
-        "</div>",
-        "</article>",
+    links = [
+        f'<a class="pdf" href="{escape(p["pdf"])}">Read the PDF</a>',
+        link(p["article"], "Paper page"),
+        link(p["repository"], "GitHub"),
+        *(link(doi_url(d["doi"]), d["label"]) for d in p["dois"] if "label" in d),
+        link(hexagon_url(p), "Hexagon"),
     ]
-    return "\n".join(x for x in parts if x)
+    return "\n".join(
+        x
+        for x in [
+            f'<article class="entry row" id="{pid}" aria-labelledby="t-{pid}">',
+            '<div class="facts">',
+            *facts,
+            "</div>",
+            '<div class="text">',
+            f'<h3 id="t-{pid}">{link(p["article"], p["title"])}</h3>',
+            f'<p class="byline">{escape(", ".join(p["authors"]))}</p>',
+            *(f"<p>{t}</p>" for t in p["summary_html"]),
+            '<ul class="actions">',
+            *(f"<li>{x}</li>" for x in links),
+            "</ul>",
+            figure,
+            "</div>",
+            "</article>",
+        ]
+        if x
+    )
 
 
 def json_ld(site, pubs):
@@ -229,22 +187,13 @@ Sitemap: {site["url"]}sitemap.xml
 
 def build():
     site, pubs = load()
-    assets = {
-        "css": (ROOT / "src/style.css").read_text("utf-8"),
-        "theme_init": (ROOT / "src/theme-init.js").read_text("utf-8"),
-        "theme": (ROOT / "src/theme.js").read_text("utf-8"),
-    }
     plain = {k: escape(v) for k, v in site.items() if isinstance(v, str)}
-    count = NUMBERS[len(pubs)] if len(pubs) < len(NUMBERS) else str(len(pubs))
     page = Template((ROOT / "src/index.html").read_text("utf-8")).substitute(
         plain,
-        **assets,
         json_ld=json_ld(site, pubs),
-        pub_intro=f"{count} {'paper' if len(pubs) == 1 else 'papers'}, newest first:",
-        pub_index="\n".join(f'<li><a href="#{p["id"]}">{escape(p["title"])}</a></li>' for p in pubs),
-        publications="\n\n".join(publication(p) for p in pubs),
+        papers="\n\n".join(entry(p) for p in pubs),
         interests="\n".join(
-            f'<div><dt>{escape(i["name"])}</dt><dd>{escape(i["text"])}</dd></div>' for i in site["interests"]
+            f'<dt>{escape(i["name"])}</dt><dd>{escape(i["text"])}</dd>' for i in site["interests"]
         ),
         profiles="\n".join(
             f'<dt>{escape(p["name"])}</dt><dd><a rel="me" href="{escape(p["url"])}">{escape(p["label"])}</a></dd>'
@@ -254,7 +203,7 @@ def build():
         updated_iso=site["updated"].isoformat(),
     )
     missing = Template((ROOT / "src/404.html").read_text("utf-8")).substitute(
-        plain, **assets, list="\n".join(f'<li>{link(p["article"], p["title"])}</li>' for p in pubs)
+        plain, list="\n".join(f'<p class="lead">{link(p["article"], p["title"])}</p>' for p in pubs)
     )
 
     if DIST.exists():

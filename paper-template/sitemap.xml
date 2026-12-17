@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://jessesuniljs1-collab.github.io/{{NAME}}/</loc>
+    <lastmod>{{YYYY-MM-DD}}</lastmod>
+  </url>
+  <url>
+    <loc>https://jessesuniljs1-collab.github.io/{{NAME}}/{{FILE}}.pdf</loc>
+    <lastmod>{{YYYY-MM-DD}}</lastmod>
+  </url>
+</urlset>

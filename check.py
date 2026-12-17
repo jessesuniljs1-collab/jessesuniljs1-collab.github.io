@@ -20,7 +20,7 @@ from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
-from build import DIST, ROOT, STATUS, doi_url, hexagon_url, load
+from build import DIST, ROOT, doi_url, hexagon_url, load
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
@@ -120,7 +120,9 @@ def check_html(site):
             if href.startswith("#"):
                 check(href[1:] in p.ids, f"{name}: no target for {href}")
             elif href.startswith("/"):
-                check((DIST / (href[1:] or "index.html")).is_file(), f"{name}: missing file {href}")
+                path, _, target = href[1:].partition("#")
+                check((DIST / (path or "index.html")).is_file(), f"{name}: missing file {href}")
+                check(not target or target in pages["index.html"].ids, f"{name}: no target for {href}")
             else:
                 check(href.startswith("https://"), f"{name}: link is not https: {href}")
     home = pages["index.html"]
@@ -133,7 +135,10 @@ def check_html(site):
     check(not [m for m in home.meta if str(m.get("name", "")).startswith(("citation_", "DC.", "bepress_", "prism."))],
           "index.html: must not contain citation metadata")
     check(not [m for m in home.meta if m.get("name") == "robots"], "index.html: must not restrict indexing")
-    check(all(not s.get("src") for s in home.scripts), "index.html: no external scripts")
+    # The paper pages load these two files from this site.
+    for name in ("style.css", "theme.js"):
+        check((DIST / name).is_file(), f"{name} is missing: every paper page depends on it")
+    check([s.get("src") for s in home.scripts] == ["/theme.js"], "index.html: unexpected scripts")
     return pages
 
 
@@ -145,8 +150,8 @@ def check_publications(pubs, home):
     for p in pubs:
         for value in [p["title"], p["status"], *p["authors"]]:
             check(value in text, f"{p['id']}: not visible on the homepage: {value}")
-        urls = [p["pdf"], p["article"], p["repository"], hexagon_url(p), *(doi_url(d["doi"]) for d in p["dois"])]
-        for url in urls + [m["url"] for m in p["materials"]]:
+        urls = [p["pdf"], p["article"], p["repository"], hexagon_url(p)]
+        for url in urls + [doi_url(d["doi"]) for d in p["dois"] if "label" in d]:
             check(url in home.links, f"{p['id']}: homepage does not link to {url}")
         check(p["pdf"].startswith(p["article"]), f"{p['id']}: the PDF must be in the article page's directory")
         check(p["article"].endswith("/"), f"{p['id']}: article URL must end with a slash")
@@ -154,7 +159,6 @@ def check_publications(pubs, home):
         check(p["bibtex"].strip() in bib, f"{p['id']}: missing from publications.bib")
         check(p["cite_doi"] in [d["doi"] for d in p["dois"]], f"{p['id']}: cite_doi is not among its DOIs")
         check(sum(d["kind"] == "paper" for d in p["dois"]) == 1, f"{p['id']}: needs exactly one DOI of kind 'paper'")
-        check(all(set(f["status"]) <= set(STATUS) for f in p["findings"]), f"{p['id']}: unknown status")
     # The only repositories the site may link to are the author's public ones named in the data.
     site = tomllib.loads((ROOT / "data/site.toml").read_text("utf-8"))
     allowed = [p["repository"] for p in pubs] + [site["repository"], "https://github.com/jessesuniljs1-collab"]
@@ -256,13 +260,17 @@ def check_online(site, pubs, pages):
         html = get(p["article"])[1].decode("utf-8", "replace")
         article = {m.get("name"): m.get("content") for m in re_meta(html)}
         paper_doi = next(d["doi"] for d in p["dois"] if d["kind"] == "paper")
+        for d in p["dois"]:
+            check(get(doi_url(d["doi"]))[0] == 200, f"{pid}: {d['doi']} does not resolve")
         check(article.get("citation_title") == p["title"], f"{pid}: title differs from the article page")
         check(article.get("citation_publication_date") == f"{p['date']:%Y/%m/%d}", f"{pid}: date differs from the article page")
         check(article.get("citation_doi") == paper_doi, f"{pid}: DOI differs from the article page")
         check(article.get("citation_pdf_url") == p["pdf"], f"{pid}: PDF URL differs from the article page")
         check(f'rel="canonical" href="{p["article"]}"' in html, f"{pid}: article page has another canonical URL")
         check(squash(p["bibtex"]) in squash(html), f"{pid}: BibTeX differs from the article page")
-        check(site["url"] + '"' in html, f"{pid}: article page does not link back to the homepage")
+        check(f'rel="author" href="{site["url"]}"' in html, f"{pid}: article page does not link back to the homepage")
+        for part in ('href="/style.css"', 'src="/theme.js"', 'id="abstract"', 'id="verification"', 'id="use-of-ai"'):
+            check(part in html, f"{pid}: article page lacks {part}")
         pdf = get(p["pdf"])[1]
         check(pdf.startswith(b"%PDF"), f"{pid}: the PDF link does not serve a PDF")
         check(hashlib.sha256(pdf).hexdigest() == p["pdf_sha256"], f"{pid}: PDF checksum changed")

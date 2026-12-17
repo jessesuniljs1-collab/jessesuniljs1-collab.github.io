@@ -7,24 +7,29 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>
-$css</style>
-<script>
-$theme_init</script>
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
 </head>
 <body>
-<main class="page">
-<div class="row">
-<div class="margin"></div>
-<div>
-<h1>Page not found</h1>
-<p class="lead">There is nothing at this address.</p>
-<p class="intro">All papers are listed on the <a href="/">research homepage</a>:</p>
-<ul class="index intro">
-$list
+<div class="page">
+<header class="bar row">
+<a class="home" href="/">$name</a>
+<nav class="site" aria-label="Site">
+<ul>
+<li><a href="/#papers">Papers</a></li>
+<li><a href="/#interests">Interests</a></li>
+<li><a href="/#profiles">Profiles</a></li>
 </ul>
-</div>
+<button class="theme" id="theme" type="button" hidden>Dark mode</button>
+</nav>
+</header>
+<main class="intro row">
+<div class="text">
+<h1>Page not found</h1>
+<p class="lead">There is nothing at this address. These are the papers:</p>
+$list
 </div>
 </main>
+</div>
 </body>
 </html>

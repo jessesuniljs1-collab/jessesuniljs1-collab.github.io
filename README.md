@@ -2,9 +2,9 @@
 
 Source of <https://jessesuniljs1-collab.github.io/>, the publication list of Jesse Sunil (independent researcher, ORCID [0009-0004-9419-5159](https://orcid.org/0009-0004-9419-5159)).
 
-Each paper has its own website and repository. This site only lists them:
+Each paper has its own page and repository. The homepage lists them briefly, and the paper pages use the stylesheet and the light/dark button from here:
 
-| Paper | Article page | Repository |
+| Paper | Paper page | Repository |
 |---|---|---|
 | Threshold factors of rational approximations to the exponential grow quadratically | [threshold-factors](https://jessesuniljs1-collab.github.io/threshold-factors/) | [threshold-factors](https://github.com/jessesuniljs1-collab/threshold-factors) |
 | The no-show paradox with five alternatives: nine voters suffice, six do not | [noshow-five-alternatives](https://jessesuniljs1-collab.github.io/noshow-five-alternatives/) | [noshow-five-alternatives](https://github.com/jessesuniljs1-collab/noshow-five-alternatives) |
@@ -21,23 +21,23 @@ python check.py --online    # also check every external link, the PDFs, the arti
 
 | Path | Contents |
 |---|---|
-| `data/publications.toml` | All papers: the single source for the page, the structured data, `publications.bib` and the sitemap index |
+| `data/publications.toml` | All papers: the single source for the homepage list, the structured data, `publications.bib` and the sitemap index |
 | `data/site.toml` | Author, research interests, profiles, date of the last change |
-| `src/` | Page template, styles, the script for the light/dark button, one figure per paper |
-| `static/` | Files copied as they are: icons, social card, Search Console file |
+| `src/` | Homepage and 404 templates, and one figure per paper, the same as on the paper page |
+| `static/` | Files copied as they are: shared stylesheet and theme script, icons, social card, Search Console file |
+| `paper-template/` | Starting point for the page of a new paper |
 | `build.py`, `check.py` | Build and tests |
+| [`DESIGN.md`](DESIGN.md) | Design guide: colours, type, layout, components |
 
 ## Add a paper
 
-1. Publish the paper's own site first, at `https://jessesuniljs1-collab.github.io/<name>/`. It needs the abstract with `id="abstract"`, the PDF in the same folder, the Google Scholar `citation_*` tags, a canonical URL, a `sitemap.xml`, and a link to this homepage. The two existing article sites are good models.
-2. Copy a `[[publication]]` block in `data/publications.toml` and fill it in. Use the title, date and BibTeX of the article page exactly. Get `pdf_sha256` with `sha256sum` (on Windows: `Get-FileHash`).
-3. Mark each finding `proven`, `lean`, `computer` or `open`, as the paper does. Say so in the text when Lean covers only part of a result.
-4. If one figure states the result well, add it to `src/figures/` as an HTML fragment and name it in `figure`. Otherwise leave `figure` out.
-5. If AI was used, or was used differently, update the section "Verification and use of AI" in `src/index.html`.
-6. Set `updated` in `data/site.toml` to today.
-7. Run `python build.py`, `python check.py --online`, and look at the page in both colour modes and on a narrow window. Commit and push to `main`.
+1. Create a public repository `<name>` for the paper. Copy `paper-template/` to its `gh-pages` branch, fill in the parts in `{{double braces}}`, and put the PDF in the same folder. Serve that branch with GitHub Pages. Results, verification, use of AI and citation belong on this page.
+2. Copy a `[[publication]]` block in `data/publications.toml` here and fill it in. Use the title, date and BibTeX of the paper page exactly. Get `pdf_sha256` with `sha256sum` (on Windows: `Get-FileHash`).
+3. If one figure states the result, copy it from the paper page to `src/figures/` as an HTML fragment, with absolute links, and name it in `figure`. Otherwise leave `figure` out.
+4. Set `updated` in `data/site.toml` to today, and update the research interests if needed.
+5. Run `python build.py` and `python check.py --online`. Look at the pages in light and dark mode and in a narrow window. Commit and push to `main`.
 
-For a new version of a paper, change its `version`, `date`, `pdf_sha256`, DOIs and BibTeX, and follow steps 6 and 7.
+For a new version of a paper, change its `version`, `date`, `pdf_sha256`, DOIs and BibTeX, and follow steps 4 and 5.
 
 ## Deployment
 
@@ -45,16 +45,17 @@ For a new version of a paper, change its `version`, `date`, `pdf_sha256`, DOIs a
 
 Do not edit `gh-pages` by hand: the next deployment overwrites it.
 
-## Things that affect the article sites
+## Things that affect the paper pages
 
-This repository serves the root of the host, so some changes here reach every site under it:
+This repository serves the root of the host, so some changes here reach every page under it:
 
+- **`static/style.css` and `static/theme.js`** are used by every paper page. Do not rename or move them.
 - **`robots.txt`** applies to the whole host. A `Disallow` rule could remove the papers from Google and Google Scholar. The tests reject one.
-- **A custom domain** set on this repository would also move every article site to that domain. Do not set one without a plan for the existing URLs.
-- **A folder in `static/`** must not have the name of an article site.
+- **A custom domain** set on this repository would also move every paper page to that domain. Do not set one without a plan for the existing URLs.
+- **A folder in `static/`** must not have the name of a paper page.
 - **`google5dea1f22b8476f66.html`** and the `google-site-verification` tag prove ownership in Google Search Console. Keep both.
 
-Paper-specific `citation_*` tags belong on the article pages only. Google Scholar reads one paper per page, and the tests reject such tags here.
+Paper-specific `citation_*` tags belong on the paper pages only. Google Scholar reads one paper per page, and the tests reject such tags here.
 
 ## Privacy
 
