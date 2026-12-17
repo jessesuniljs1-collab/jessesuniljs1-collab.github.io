@@ -11,6 +11,10 @@
   --blue: light-dark(#1f56a3, #8ebcf5);
   --line: light-dark(#ccd6e3, #3a3a3a);
   --wash: light-dark(#e9f0f8, #1f1f1f);
+  /* Lines of a chart, checked for colour-blind readers */
+  --chart-1: light-dark(#1f5fa8, #4a8fdc);
+  --chart-2: light-dark(#c8541a, #e0703a);
+  --chart-3: light-dark(#5b5b5b, #adadad);
   --serif: "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", "TeX Gyre Pagella", Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
@@ -132,9 +136,9 @@ figcaption { margin-top: .7rem; font: .9375rem/1.55 var(--sans); color: var(--in
 .chart .key { fill: var(--ink); }
 .chart .grid { stroke: var(--line); }
 .chart .axis { stroke: var(--ink-2); }
-.chart .term { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; }
-.chart .conj { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
-.chart .dot { fill: var(--blue); stroke: var(--paper); stroke-width: 1; }
+.chart .term { fill: none; stroke: var(--chart-3); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.chart .conj { fill: none; stroke: var(--chart-2); stroke-width: 2; }
+.chart .dot { fill: var(--chart-1); stroke: var(--paper); stroke-width: 1; }
 .chart .hit { fill: transparent; }
 .chart .pt:hover .dot { stroke: var(--ink); }
 .strip { width: calc(100% + 4px); margin: 0 -2px; table-layout: fixed; border-collapse: separate; border-spacing: 2px 0; font: .9375rem/1.4 var(--sans); }
