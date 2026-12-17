@@ -16,10 +16,10 @@ The homepage and every paper page share two files served by this repository: [`s
 | `--paper` | `#fff` | `#000` | background |
 | `--ink` | `#14233c` | `#f2f2f2` | text, PDF button |
 | `--ink-2` | `#4b5b74` | `#adadad` | secondary text |
-| `--blue` | `#1f56a3` | `#8ebcf5` | links, the main line of a chart |
+| `--blue` | `#1f56a3` | `#8ebcf5` | links |
 | `--line`, `--wash` | `#ccd6e3`, `#e9f0f8` | `#3a3a3a`, `#1f1f1f` | rules, pale fills |
 
-Do not add another hue. The page follows the system setting until the reader uses the button, which stores the choice for all the sites.
+Charts use `--chart-1` (blue), `--chart-2` (orange) and `--chart-3` (grey), in that order, and name each line next to it. They pass a colour-blindness check on both backgrounds. Do not add another hue to the pages themselves. The page follows the system setting until the reader uses the button, which stores the choice for all the sites.
 
 ## Type
 
