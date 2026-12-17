@@ -1,0 +1,208 @@
+# All publications. The homepage, its structured data, publications.bib, the sitemap index and the
+# tests are all generated from this file. Newest first is enforced by the build, not by the order here.
+#
+# Fields ending in _html may contain inline HTML. Everything else is plain text.
+# Statuses for findings: proven, lean, computer, open (explained on the homepage).
+
+[[publication]]
+id = "threshold-factors"
+title = "Threshold factors of rational approximations to the exponential grow quadratically"
+authors = ["Jesse Sunil"]
+date = 2026-12-14
+version = "1"
+status = "Preprint, not peer reviewed"
+field = "Numerical analysis, approximation theory, probability"
+pages = 40
+article = "https://jessesuniljs1-collab.github.io/threshold-factors/"
+pdf = "https://jessesuniljs1-collab.github.io/threshold-factors/threshold-factors.pdf"
+pdf_sha256 = "104253aa0984cf76c0188cc804a4f4f64977ce7a8290a59bdc33f90d0bb9fc8d"
+repository = "https://github.com/jessesuniljs1-collab/threshold-factors"
+hexagon = "2612.01797v1"
+figure = "threshold-factors.html"
+
+summary_html = [
+  "Some numerical methods for differential equations keep properties such as positivity only while the time step is small enough. On linear problems the limit is set by the <em>threshold factor</em> of the method’s stability function, a rational approximation to the exponential. For numerator and denominator of degree at most <i>s</i>, the best threshold factor at order two was conjectured to be 2<i>s</i>. Counterexamples had ruled that out, but how fast the optimum grows was not known.",
+  "This paper shows that the optimum grows quadratically in <i>s</i>, and identifies the sharp constants. The result is about stability functions: for implicit Runge–Kutta methods of order at least two with nonnegative coefficients, the known method-level bound of 2<i>s</i> still applies.",
+]
+
+# The DOI that the article page asks readers to cite.
+cite_doi = "10.5281/zenodo.25159358"
+citation_html = "Jesse Sunil, <em>Threshold factors of rational approximations to the exponential grow quadratically</em>, preprint, version 1 (2026), doi:"
+bibtex = """
+@misc{sunil2026threshold,
+  author = {Sunil, Jesse},
+  title  = {Threshold factors of rational approximations to the exponential grow quadratically},
+  year   = {2026},
+  note   = {Preprint, version 1},
+  doi    = {10.5281/zenodo.25159358},
+  url    = {https://jessesuniljs1-collab.github.io/threshold-factors/}
+}
+"""
+records_note_html = "The paper and its code are two separate Zenodo records that link to each other."
+
+[[publication.dois]]
+label = "Paper, version 1"
+doi = "10.5281/zenodo.25159358"
+kind = "paper"
+
+[[publication.dois]]
+label = "Paper, all versions"
+doi = "10.5281/zenodo.25159357"
+kind = "paper-all"
+
+[[publication.dois]]
+label = "Software, v1.0.0"
+doi = "10.5281/zenodo.25163838"
+kind = "software"
+
+[[publication.dois]]
+label = "Software, all versions"
+doi = "10.5281/zenodo.25163836"
+kind = "software-all"
+
+[[publication.findings]]
+status = ["proven"]
+where = "Theorems B and E"
+text_html = "With real poles, the optimum at order two is asymptotic to <span class=\"m\"><i>s</i><sup>2</sup>/π<sup>2</sup></span>. At every fixed order 2<i>k</i> or 2<i>k</i>+1 it is asymptotic to <span class=\"m\"><i>s</i><sup>2</sup>/(π<sup>2</sup>γ*<sub>2<i>k</i></sub>)</span>, where <span class=\"m\">γ*<sub>2<i>k</i></sub></span> is the minimum in a variational problem: Gaussian moment matching under a Fourier cutoff."
+
+[[publication.findings]]
+status = ["proven"]
+where = "Theorem C"
+text_html = "If complex poles are allowed, the optimum at order two is asymptotic to <span class=\"m\"><i>s</i><sup>2</sup></span>."
+
+[[publication.findings]]
+status = ["computer"]
+where = "Theorem E"
+text_html = "With complex poles, the optimum is asymptotic to <span class=\"m\"><i>s</i><sup>2</sup>/γ*<sub>2<i>k</i></sub></span> at every order through 2201."
+
+[[publication.findings]]
+status = ["computer"]
+where = "Appendix C"
+text_html = "For each degree from 6 to 70, the optimum with real poles at order two is determined exactly and shown to be unique."
+
+[[publication.findings]]
+status = ["proven", "lean"]
+where = "Theorem F"
+text_html = "The characteristic function of a real random variable with finite standard deviation σ > 0 is nonzero on a set of positive frequencies of measure at least π/σ. The constant is sharp. Lean verifies the inequality."
+
+[[publication.findings]]
+status = ["proven", "lean"]
+where = "Corollary 1.1"
+text_html = "The infimum of the squared coefficient of variation over matrix-exponential laws of order at most <i>N</i> is asymptotic to <span class=\"m\">1/<i>N</i><sup>2</sup></span>. Lean verifies the limit in a rational Laplace transform formulation."
+
+[[publication.findings]]
+status = ["open"]
+where = "Sections 9 and 15"
+text_html = "Whether the formula for complex poles holds at every order, and whether the order-two optimum with one repeated real pole is at most <span class=\"m\"><i>s</i><sup>2</sup>/π<sup>2</sup> + <i>Cs</i></span> for some constant <i>C</i>."
+
+[[publication.materials]]
+label = "Verification map"
+url = "https://github.com/jessesuniljs1-collab/threshold-factors/blob/main/VERIFICATION.md"
+text = "the script and expected output for each computer-assisted statement"
+
+[[publication.materials]]
+label = "Lean 4 formalization"
+url = "https://github.com/jessesuniljs1-collab/threshold-factors/tree/main/lean"
+text = "the formal proofs, and an audit file that prints the axioms they use"
+
+[[publication.materials]]
+label = "Scripts and certificate data"
+url = "https://github.com/jessesuniljs1-collab/threshold-factors/tree/main/verification"
+text = "everything behind the computer-assisted results"
+
+[[publication.materials]]
+label = "AI contributions"
+url = "https://github.com/jessesuniljs1-collab/threshold-factors/blob/main/AI_CONTRIBUTIONS.md"
+text = "who found and who checked each result"
+
+
+[[publication]]
+id = "noshow-five-alternatives"
+title = "The no-show paradox with five alternatives: nine voters suffice, six do not"
+authors = ["Jesse Sunil"]
+date = 2026-12-11
+version = "1.2"
+status = "Preprint, not peer reviewed"
+field = "Computational social choice"
+pages = 9
+article = "https://jessesuniljs1-collab.github.io/noshow-five-alternatives/"
+pdf = "https://jessesuniljs1-collab.github.io/noshow-five-alternatives/noshow_five_alternatives.pdf"
+pdf_sha256 = "4a7d1b147a1af0bd6a5233196b8b788185595d793f86b1fc042200abe3870e14"
+repository = "https://github.com/jessesuniljs1-collab/noshow-five-alternatives"
+hexagon = "2612.01275v1"
+figure = "noshow-five-alternatives.html"
+
+summary_html = [
+  "A voting rule satisfies <em>participation</em> if no voter can get a better outcome by staying at home. Moulin proved that every rule which elects the Condorcet winner whenever there is one (a <em>Condorcet extension</em>) violates participation once there are at least four alternatives and enough voters. Brandt, Geist and Peters used SAT solving to show that, with four alternatives, twelve potential voters is the exact number needed.",
+  "This paper shows that a fifth alternative lowers that number to at most nine, and that it is at least seven. The nine-voter proof needs no computer: it consists of 28 voting profiles and 48 steps that a reader can check by hand.",
+]
+
+cite_doi = "10.5281/zenodo.24874487"
+citation_html = "Jesse Sunil (2026). <em>The no-show paradox with five alternatives: nine voters suffice, six do not.</em> Preprint, version 1.2. Zenodo. "
+bibtex = """
+@misc{sunil2026noshow,
+  author    = {Sunil, Jesse},
+  title     = {The no-show paradox with five alternatives: nine voters suffice, six do not},
+  year      = {2026},
+  publisher = {Zenodo},
+  note      = {Preprint, version 1.2},
+  doi       = {10.5281/zenodo.24874487},
+  url       = {https://jessesuniljs1-collab.github.io/noshow-five-alternatives/}
+}
+"""
+records_note_html = "Hexagon numbers its own deposits: its v1 contains version 1.2 of the paper. The Zenodo record for version 1.2 also holds the certificate, the Lean proof, the rule tables and the checkers."
+
+[[publication.dois]]
+label = "Version 1.2"
+doi = "10.5281/zenodo.25088400"
+kind = "paper"
+
+[[publication.dois]]
+label = "All versions"
+doi = "10.5281/zenodo.24874487"
+kind = "paper-all"
+
+[[publication.findings]]
+status = ["proven", "lean"]
+where = "Theorem 1"
+text_html = "With five alternatives and nine potential voters, no resolute Condorcet extension satisfies participation, even if the rule may depend on who the voters are."
+
+[[publication.findings]]
+status = ["proven"]
+where = "Corollary 1"
+text_html = "The same holds for every number of alternatives from five upwards. This step is not formalized in Lean."
+
+[[publication.findings]]
+status = ["computer"]
+where = "Theorem 2"
+text_html = "With five alternatives, an anonymous Condorcet extension satisfies participation on every profile with at most six voters. Two independently written programs checked the rule exhaustively."
+
+[[publication.findings]]
+status = ["open"]
+where = "Section 7"
+text_html = "The exact number for five alternatives, which is 7, 8 or 9, and whether the number keeps falling with six or more alternatives."
+
+[[publication.materials]]
+label = "Lean 4 proof"
+url = "https://github.com/jessesuniljs1-collab/noshow-five-alternatives/blob/main/lean/NoShow9.lean"
+text = "the nine-voter theorem, using core Lean only"
+
+[[publication.materials]]
+label = "Nine-voter certificate"
+url = "https://github.com/jessesuniljs1-collab/noshow-five-alternatives/blob/main/certificate/labelled_9.tsv"
+text = "the 28 profiles"
+
+[[publication.materials]]
+label = "The 48 steps in words"
+url = "https://github.com/jessesuniljs1-collab/noshow-five-alternatives/blob/main/certificate/proof_trace_9.txt"
+text = "the contradiction, one exclusion at a time"
+
+[[publication.materials]]
+label = "Six-voter rule and checkers"
+url = "https://github.com/jessesuniljs1-collab/noshow-five-alternatives/tree/main/lower_bound"
+text = "the rule table and both programs"
+
+[[publication.materials]]
+label = "Versions and checksums"
+url = "https://github.com/jessesuniljs1-collab/noshow-five-alternatives/blob/main/VERSIONS.md"
+text = "how the Zenodo, Hexagon and GitHub copies relate"

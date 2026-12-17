@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title</title>
+<meta name="description" content="$description">
+<meta name="author" content="$name">
+<meta name="google-site-verification" content="$google_site_verification">
+<link rel="canonical" href="$url">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/x-bibtex" href="/publications.bib" title="All publications (BibTeX)">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$description">
+<meta property="og:url" content="$url">
+<meta property="og:site_name" content="$name">
+<meta property="og:image" content="${url}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="$name, research publications">
+<meta property="profile:first_name" content="$given_name">
+<meta property="profile:last_name" content="$family_name">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+$json_ld
+</script>
+<style>
+$css</style>
+<script>
+$theme_init</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<header class="row">
+<div class="margin top">
+<nav aria-label="On this page">
+<ul>
+<li><a href="#publications">Publications</a></li>
+<li><a href="#interests">Research interests</a></li>
+<li><a href="#verification">Verification and AI</a></li>
+<li><a href="#profiles">Academic profiles</a></li>
+</ul>
+</nav>
+<button class="theme" id="theme" type="button" hidden>Dark mode</button>
+</div>
+<div>
+<h1>$name</h1>
+<p class="lead">I am an independent researcher working on voting theory, numerical analysis and probability.</p>
+<p class="intro">The papers below come with public proofs, certificates and code, so that anyone can check them. The research was carried out by AI systems under my direction. <a href="#verification">How the results were established and checked</a> is set out for each paper.</p>
+</div>
+</header>
+
+<main id="main">
+<section class="section" id="publications" aria-labelledby="h-publications">
+<div class="row">
+<h2 id="h-publications">Publications</h2>
+<div class="body">
+<p>$pub_intro</p>
+<ul class="index">
+$pub_index
+</ul>
+</div>
+</div>
+$publications
+</section>
+
+<section class="section" id="interests" aria-labelledby="h-interests">
+<div class="row">
+<h2 id="h-interests">Research interests</h2>
+<dl class="terms">
+$interests
+</dl>
+</div>
+</section>
+
+<section class="section" id="verification" aria-labelledby="h-verification">
+<div class="row">
+<h2 id="h-verification">Verification and use of AI</h2>
+<div class="body">
+<p>Each finding above is marked with how it was established. None of the papers has been peer reviewed.</p>
+<dl class="key-list">
+<dt><span class="mark proven" aria-hidden="true"></span>Proven</dt>
+<dd>The paper gives a written proof.</dd>
+<dt><span class="mark lean" aria-hidden="true"></span>Verified in Lean 4</dt>
+<dd>The statement, as formulated in Lean, has a formal proof that the Lean kernel accepts. The proofs use only Lean’s three standard axioms. Where Lean covers only part of a result, the finding says so.</dd>
+<dt><span class="mark computer" aria-hidden="true"></span>Computer-assisted</dt>
+<dd>The result rests on an exhaustive check or on exact rational or interval arithmetic. The programs and their data are public.</dd>
+<dt><span class="mark open" aria-hidden="true"></span>Open</dt>
+<dd>Not settled.</dd>
+</dl>
+<h3 class="sub">Use of AI</h3>
+<p>The mathematics, the code and most of the text were produced by AI systems: Claude (Anthropic) and Codex (OpenAI) for both papers, and Gemini (Google) as well for the threshold-factors paper. I set the goals, directed the work, approved publication and take responsibility for the papers. The AI systems are not authors. Who did what is recorded for <a href="https://github.com/jessesuniljs1-collab/threshold-factors/blob/main/AI_CONTRIBUTIONS.md">the threshold-factors paper</a> and <a href="https://github.com/jessesuniljs1-collab/noshow-five-alternatives#use-of-ai">the no-show paper</a>.</p>
+<p>How far I have checked the work myself is declared on Hexagon. For <a href="https://hexagonmath.org/2612.01275v1">the no-show paper</a>, I have checked and understood all parts. For <a href="https://hexagonmath.org/2612.01797v1">the threshold-factors paper</a>, I have read and understood the main statements, their status and the overall approach, but I have not checked the detailed proofs, the certificate computations or the Lean code line by line. Those rest on cross-checks between the systems, the exact certificates and the Lean kernel.</p>
+<h3 class="sub">Corrections</h3>
+<p>Please check the proofs and the code. Corrections are welcome as GitHub issues on <a href="https://github.com/jessesuniljs1-collab/threshold-factors/issues">threshold-factors</a> or <a href="https://github.com/jessesuniljs1-collab/noshow-five-alternatives/issues">noshow-five-alternatives</a>.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="profiles" aria-labelledby="h-profiles">
+<div class="row">
+<h2 id="h-profiles">Academic profiles</h2>
+<dl class="profiles">
+$profiles
+</dl>
+</div>
+</section>
+</main>
+
+<footer>
+<p>Last updated <time datetime="$updated_iso">$updated</time>. <a href="/publications.bib">All citations (BibTeX)</a>. <a href="$repository">Source of this site</a>.</p>
+<p>The text of this page is licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Each paper states its own licence.</p>
+</footer>
+</div>
+<script>
+$theme</script>
+</body>
+</html>

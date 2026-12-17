@@ -1,0 +1,52 @@
+# Build and test every change. On main, publish the result to the gh-pages branch.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # push to gh-pages
+      pages: write # request the Pages build
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build
+        run: python3 build.py
+
+      - name: Test
+        run: python3 check.py
+
+      - name: Publish to gh-pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --depth=1 origin gh-pages
+          git worktree add --detach ../pages FETCH_HEAD
+          rsync -a --delete --exclude=.git dist/ ../pages/
+          cd ../pages
+          git add --all
+          if git diff --cached --quiet; then
+            echo "The published site is already up to date."
+            exit 0
+          fi
+          git commit -m "Publish ${GITHUB_SHA::7}"
+          git push origin HEAD:gh-pages
+          # GitHub Pages does not react to commits pushed with the workflow token, so ask for a build.
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"

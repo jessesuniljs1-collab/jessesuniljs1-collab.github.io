@@ -1,0 +1,16 @@
+dist/
+__pycache__/
+.private-terms
+
+# Private notes and reports stay outside this repository.
+*.txt
+!requirements.txt
+REPORT*.md
+*Prompt*.md
+.env*
+.claude/
+*.log
+
+# System files
+.DS_Store
+Thumbs.db

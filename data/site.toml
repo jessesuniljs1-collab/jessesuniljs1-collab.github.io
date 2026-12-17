@@ -1,0 +1,57 @@
+# Facts about the author and the site. Shown on the homepage and in its structured data.
+
+url = "https://jessesuniljs1-collab.github.io/"
+name = "Jesse Sunil"
+given_name = "Jesse"
+family_name = "Sunil"
+title = "Jesse Sunil | Research publications"
+description = "Jesse Sunil is an independent researcher. Preprints in computational social choice, numerical analysis and probability, with public proofs, certificates and code."
+repository = "https://github.com/jessesuniljs1-collab/jessesuniljs1-collab.github.io"
+
+# First publication of the homepage, and its last significant change.
+# Change `updated` whenever the content changes: it feeds the footer, the sitemap and the structured data.
+created = 2026-12-18
+updated = 2026-12-18
+utc_offset = "+05:30"
+
+# Ownership tokens for Google Search Console. Removing them loses the verification.
+# The matching file static/google5dea1f22b8476f66.html must stay as well.
+google_site_verification = "iJL2TBzI3pjftJEKjD53MRRLV3V6BbL7iBRfNQqvKQs"
+
+# Topics, taken from the papers. `name` also goes into the structured data (knowsAbout).
+[[interests]]
+name = "Computational social choice"
+text = "Condorcet voting rules, participation and the no-show paradox, and impossibility theorems found with SAT solving."
+
+[[interests]]
+name = "Numerical analysis and approximation"
+text = "Rational approximation of the exponential, absolute monotonicity and threshold factors, and strong-stability-preserving Runge–Kutta methods."
+
+[[interests]]
+name = "Probability"
+text = "Characteristic functions, moment matching and matrix-exponential distributions."
+
+[[interests]]
+name = "Formal and computer-assisted proof"
+text = "Checkable certificates, exact and interval arithmetic, and formalization in Lean 4."
+
+# Public profiles of the author. All are listed as `sameAs` in the structured data.
+[[profiles]]
+name = "ORCID"
+label = "0009-0004-9419-5159"
+url = "https://orcid.org/0009-0004-9419-5159"
+
+[[profiles]]
+name = "Google Scholar"
+label = "Jesse Sunil on Google Scholar"
+url = "https://scholar.google.com/citations?user=vb7-ulgAAAAJ"
+
+[[profiles]]
+name = "Hexagon"
+label = "Preprints submitted to Hexagon"
+url = "https://hexagonmath.org/users/user_60e0f54b-bf59-4eb4-808b-c19bedfafcf9"
+
+[[profiles]]
+name = "GitHub"
+label = "jessesuniljs1-collab"
+url = "https://github.com/jessesuniljs1-collab"
