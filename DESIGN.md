@@ -1,6 +1,6 @@
 # Design guide
 
-The homepage and every paper page share two files served by this repository: [`static/style.css`](static/style.css) and [`static/theme.js`](static/theme.js). A change to either changes all the sites, so look at each of them before you push.
+The homepage and every paper page share two files served by this repository: [`static/style.css`](static/style.css) and [`static/theme.js`](static/theme.js). A change to either changes all the sites, so look at each of them before you push. Browsers keep the old files for up to ten minutes after a deployment.
 
 ## Principles
 
