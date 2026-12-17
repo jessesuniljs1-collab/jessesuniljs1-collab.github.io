@@ -1,0 +1,6 @@
+# This file applies to the whole host, including the article sites under it.
+# Everything is open to all crawlers. Do not add Disallow rules here.
+User-agent: *
+Allow: /
+
+Sitemap: https://jessesuniljs1-collab.github.io/sitemap.xml
